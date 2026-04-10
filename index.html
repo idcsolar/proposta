@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>IDC Solar — Proposta Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--sun:#F5A623;--sun-deep:#E8851A;--sky:#0A1628;--sky-mid:#112040;--green:#27AE60;--text:#E8EDF5;--muted:#7A90B8;--border:rgba(245,166,35,0.18);--card:rgba(17,32,64,0.9);--r:12px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--sky);color:var(--text);min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit}
+input,select{font-family:inherit}
+.view{display:none}
+.view.active{display:block}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(10,22,40,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--sun),var(--sun-deep));display:grid;place-items:center;font-size:18px;box-shadow:0 0 16px rgba(245,166,35,0.35)}
+.logo-txt{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:.5px}
+.logo-txt span{color:var(--sun)}
+.hdr-tag{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:4px 12px;white-space:nowrap}
+
+/* FORM */
+#view-form{padding:0 0 80px}
+.form-hero{padding:28px 20px 20px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.form-hero h1{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;background:linear-gradient(90deg,var(--text),var(--sun));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:3px}
+.form-hero p{font-size:13px;color:var(--muted)}
+.fsec{margin:12px 16px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.fsec-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--border);background:rgba(0,0,0,0.2)}
+.fsec-head-icon{font-size:15px}
+.fsec-head-title{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sun)}
+.fsec-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+input,select{background:rgba(10,22,40,0.8);border:1px solid rgba(122,144,184,0.22);border-radius:8px;color:var(--text);font-size:15px;padding:12px 14px;outline:none;width:100%;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+input:focus,select:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,166,35,0.12)}
+input::placeholder{color:rgba(122,144,184,0.45);font-size:14px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A90B8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select option{background:#112040}
+.gen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.gen-item{display:flex;flex-direction:column;gap:4px}
+.gen-item input{padding:10px;font-size:14px;text-align:center}
+.form-bottom{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);border-top:1px solid var(--border);padding:12px 16px;backdrop-filter:blur(10px)}
+.btn-gen{width:100%;padding:16px;border:none;border-radius:10px;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;background:linear-gradient(135deg,var(--green),#1e9651);color:#fff;text-transform:uppercase;box-shadow:0 4px 20px rgba(39,174,96,0.4);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+.btn-gen:active{transform:scale(0.98)}
+
+/* PROPOSTA */
+#view-proposta{background:#eef1f6;min-height:100vh}
+.prop-toolbar{position:sticky;top:0;z-index:200;background:rgba(10,22,40,0.97);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;backdrop-filter:blur(10px)}
+.btn-back{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;white-space:nowrap}
+.toolbar-btns{display:flex;gap:8px}
+.btn-pdf{background:#112040;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;white-space:nowrap}
+.btn-share{background:linear-gradient(135deg,var(--sun),var(--sun-deep));color:#0A1628;border:none;border-radius:8px;padding:10px 16px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:0 3px 12px rgba(245,166,35,0.35)}
+.prop-body{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto}
+.pcard{background:#fff;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden}
+
+/* CAPA */
+.capa{background:linear-gradient(150deg,#0A1628 0%,#112040 60%,#0A1628 100%);color:#fff;padding:28px 22px 24px;position:relative;overflow:hidden}
+.capa::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.18) 0%,transparent 70%)}
+.capa-logo{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.capa-logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--sun),var(--sun-deep));border-radius:7px;display:grid;place-items:center;font-size:17px}
+.capa-logo-txt{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff}
+.capa-logo-txt span{color:var(--sun)}
+.capa-badge{display:inline-block;border:1px solid rgba(245,166,35,0.4);color:var(--sun);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 11px;border-radius:20px;margin-bottom:14px}
+.capa-title{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;line-height:1.05;margin-bottom:6px}
+.capa-title .hl{color:var(--sun)}
+.capa-sub{font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:4px}
+.capa-sub strong{color:#fff}
+.capa-meta{font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:24px}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:rgba(255,255,255,0.06);border:1px solid rgba(245,166,35,0.14);border-radius:9px;padding:12px 14px;text-align:center}
+.kpi-val{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--sun);line-height:1}
+.kpi-lbl{font-size:10px;color:rgba(255,255,255,0.38);margin-top:4px}
+
+/* INSIDE CARDS */
+.card-sec{padding:14px 18px 0}
+.card-sec-title{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8a9bbf;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef1f7}
+.irow{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #f2f4f8;font-size:13px}
+.irow:last-child{border-bottom:none}
+.irow-lbl{color:#8a9bbf}
+.irow-val{font-weight:600;color:#0a1628;text-align:right;margin-left:12px}
+.pad{padding:0 18px 14px}
+.pot-badge{margin:14px 18px;background:linear-gradient(135deg,var(--sun),var(--sun-deep));border-radius:9px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center}
+.pot-badge-lbl{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(10,22,40,0.6)}
+.pot-badge-val{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:#0A1628}
+.equip-list{padding:0 18px 14px;display:flex;flex-direction:column;gap:9px}
+.equip-card{border:1px solid #e4eaf2;border-radius:9px;overflow:hidden}
+.equip-head{background:#0A1628;color:#fff;padding:9px 13px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.equip-body{padding:0 13px}
+.gen-bars{padding:0 18px 14px;display:flex;flex-direction:column;gap:7px}
+.bar-row{display:flex;align-items:center;gap:7px;font-size:12px}
+.bar-month{width:24px;color:#8a9bbf;font-weight:500;flex-shrink:0}
+.bar-track{flex:1;height:13px;background:#eef1f7;border-radius:7px;overflow:hidden;position:relative}
+.bar-cons{position:absolute;top:0;left:0;height:100%;background:#c8d4e8;border-radius:7px}
+.bar-gen{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--sun),var(--sun-deep));border-radius:7px}
+.bar-val{width:40px;text-align:right;font-weight:600;color:#0A1628;font-size:11px;flex-shrink:0}
+.gen-legend{display:flex;gap:14px;padding:0 18px 14px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#8a9bbf}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.valor-hero{background:linear-gradient(135deg,#0A1628,#112040);margin:14px 18px;border-radius:10px;padding:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.valor-main-lbl{font-size:9px;color:rgba(255,255,255,0.38);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.valor-main-val{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--sun);line-height:1}
+.valor-main-sub{font-size:11px;color:rgba(255,255,255,0.3);margin-top:3px}
+.valor-eco-lbl{font-size:9px;color:rgba(255,255,255,0.38);margin-bottom:4px;text-align:right}
+.valor-eco-val{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--green);text-align:right}
+.valor-eco-sub{font-size:11px;color:rgba(255,255,255,0.3);text-align:right}
+.conta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 18px 14px}
+.conta-card{border-radius:9px;padding:12px;text-align:center}
+.conta-card.antes{background:#fef7f0;border:1px solid #f5d5a0}
+.conta-card.depois{background:#f0faf4;border:1px solid #a0d8b4}
+.conta-lbl{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
+.conta-card.antes .conta-lbl{color:#c88a30}
+.conta-card.depois .conta-lbl{color:var(--green)}
+.conta-val{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;line-height:1}
+.conta-card.antes .conta-val{color:#8a5500}
+.conta-card.depois .conta-val{color:#1a7a40}
+.conta-mes{font-size:10px;color:#8a9bbf;margin-top:2px}
+.pag-list{padding:0 18px 14px;display:flex;flex-direction:column;gap:9px}
+.pag-card{border:1px solid #e4eaf2;border-radius:9px;padding:12px 14px}
+.pag-head{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1628;margin-bottom:6px}
+.pag-val{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--sun);line-height:1}
+.pag-det{font-size:12px;color:#8a9bbf;margin-top:3px;line-height:1.5}
+.roi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 18px 14px}
+.roi-c{text-align:center;padding:12px 8px;border:1px solid #e4eaf2;border-radius:9px}
+.roi-v{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;line-height:1}
+.roi-v.g{color:var(--green)}.roi-v.o{color:var(--sun)}
+.roi-l{font-size:10px;color:#8a9bbf;margin-top:5px;line-height:1.3}
+.aviso{margin:0 18px 14px;background:#f7f9fc;border-left:3px solid var(--sun);border-radius:0 7px 7px 0;padding:11px 13px;font-size:11px;color:#8a9bbf;line-height:1.7}
+.aviso strong{color:#0A1628}
+.assin{padding:12px 18px 22px;display:flex;flex-direction:column;gap:18px}
+.assin-line{border-top:1px solid #dde3ed;padding-top:7px;font-size:11px;color:#8a9bbf;text-align:center}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#27AE60;color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 20px rgba(39,174,96,0.4)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  header,.prop-toolbar,#view-form,#toast{display:none!important}
+  #view-proposta{background:#fff}
+  .prop-body{padding:0;max-width:100%}
+  .pcard{border-radius:0;box-shadow:none;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">☀️</div>
+    <div class="logo-txt">IDC <span>Solar</span></div>
+  </div>
+  <div class="hdr-tag" id="hdr-tag">Gerador de Proposta</div>
+</header>
+
+<!-- ══ FORMULÁRIO ══ -->
+<div id="view-form" class="view active">
+  <div class="form-hero">
+    <h1>Nova Proposta</h1>
+    <p>Preencha os dados e gere a proposta na hora.</p>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">👤</div><div class="fsec-head-title">Dados do Cliente</div></div>
+    <div class="fsec-body">
+      <div class="field"><label>Nome do cliente *</label><input type="text" id="nome_cliente" placeholder="Ex: João da Silva"/></div>
+      <div class="field-row">
+        <div class="field"><label>Cidade / Estado *</label><input type="text" id="cidade" placeholder="Jundiaí/SP"/></div>
+        <div class="field"><label>Nº Proposta</label><input type="text" id="num_proposta" placeholder="R01"/></div>
+      </div>
+      <div class="field"><label>Endereço</label><input type="text" id="endereco" placeholder="Rua das Flores, 123"/></div>
+      <div class="field-row">
+        <div class="field"><label>Data</label><input type="text" id="data_proposta"/></div>
+        <div class="field"><label>Vendedor</label><input type="text" id="vendedor" placeholder="Raul Goulart"/></div>
+      </div>
+      <div class="field"><label>E-mail do vendedor</label><input type="email" id="email_vendedor" placeholder="raul@idcsolar.com.br"/></div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">⚡</div><div class="fsec-head-title">Consumo & Tarifa</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>Consumo médio (kWh/mês) *</label><input type="number" id="consumo_medio" placeholder="677"/></div>
+        <div class="field"><label>Tarifa média (R$/kWh) *</label><input type="number" id="tarifa_media" placeholder="0.90" step="0.01"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Tipo de conexão</label><select id="tipo_conexao"><option>Monofásico</option><option selected>Bifásico</option><option>Trifásico</option></select></div>
+        <div class="field"><label>Categoria</label><select id="categoria"><option value="B1">B1 – Residencial</option><option value="B2">B2 – Rural</option><option value="B3">B3 – Comercial</option><option value="A">Grupo A</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Nº de UCs</label><input type="number" id="num_ucs" value="1" placeholder="1"/></div>
+        <div class="field"><label>Tipo de sistema</label><select id="tipo_sistema"><option>Conectado à rede</option><option>Off-grid</option><option>Híbrido</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">🔆</div><div class="fsec-head-title">Dimensionamento</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>Potência do sistema (kWp) *</label><input type="number" id="potencia_kwp" placeholder="5.85" step="0.01"/></div>
+        <div class="field"><label>Geração est. mensal (kWh)</label><input type="number" id="geracao_media_mes" placeholder="709"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Geração vs consumo (%)</label><input type="number" id="geracao_vs_consumo" placeholder="105"/></div>
+        <div class="field"><label>Área necessária (m²)</label><input type="number" id="area_m2" placeholder="35"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Tipo de fixação</label><input type="text" id="tipo_fixacao" placeholder="Prisioneiro Metal"/></div>
+        <div class="field"><label>Peso c/ estrutura (kg/m²)</label><input type="number" id="peso_estrutura" placeholder="30"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">📦</div><div class="fsec-head-title">Módulos Fotovoltaicos</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>Qtd. painéis *</label><input type="number" id="qtd_modulos" placeholder="10"/></div>
+        <div class="field"><label>Potência (W)</label><input type="number" id="potencia_modulo_w" placeholder="585"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Marca</label><input type="text" id="marca_modulo" placeholder="Ronma Energy"/></div>
+        <div class="field"><label>Tipo</label><input type="text" id="tipo_modulo" placeholder="Bifácial N-Type"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Eficiência</label><input type="text" id="eficiencia_modulo" placeholder="23,22%"/></div>
+        <div class="field"><label>Garantia fabricação</label><input type="text" id="garantia_fab_modulo" placeholder="12 anos"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">🔌</div><div class="fsec-head-title">Inversor</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>Quantidade</label><input type="number" id="qtd_inversor" placeholder="3"/></div>
+        <div class="field"><label>Marca</label><input type="text" id="marca_inversor" placeholder="Hoymiles"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Modelo</label><input type="text" id="modelo_inversor" placeholder="HMS-2000-4T"/></div>
+        <div class="field"><label>Garantia</label><input type="text" id="garantia_inversor" placeholder="12 anos"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">💰</div><div class="fsec-head-title">Investimento & Retorno</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>Valor à vista (R$) *</label><input type="number" id="valor_avista" placeholder="19600"/></div>
+        <div class="field"><label>R$/Wp</label><input type="number" id="custo_por_wp" placeholder="3.34" step="0.01"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Economia anual est. (R$)</label><input type="number" id="economia_anual" placeholder="5777"/></div>
+        <div class="field"><label>Redução da conta (%)</label><input type="number" id="reducao_conta_pct" placeholder="79"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Conta antes (R$/mês)</label><input type="number" id="conta_antes" placeholder="609.37" step="0.01"/></div>
+        <div class="field"><label>Conta depois (R$/mês)</label><input type="number" id="conta_depois" placeholder="125.70" step="0.01"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Payback (anos)</label><input type="number" id="payback_anos" placeholder="2.1" step="0.1"/></div>
+        <div class="field"><label>TIR (%)</label><input type="number" id="tir_pct" placeholder="53" step="0.1"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">💳</div><div class="fsec-head-title">Formas de Pagamento</div></div>
+    <div class="fsec-body">
+      <div class="field-row">
+        <div class="field"><label>IDC — Entrada (R$)</label><input type="number" id="idc_entrada" placeholder="11000"/></div>
+        <div class="field"><label>IDC — Nº parcelas</label><input type="number" id="idc_parcelas_qtd" placeholder="3"/></div>
+      </div>
+      <div class="field"><label>IDC — Valor por parcela (R$)</label><input type="number" id="idc_parcela_val" placeholder="2866.66" step="0.01"/></div>
+      <div class="field-row">
+        <div class="field"><label>Cartão Equip. — Parcelas</label><input type="number" id="cartao_equip_qtd" placeholder="21"/></div>
+        <div class="field"><label>Cartão Equip. — R$/parc.</label><input type="number" id="cartao_equip_val" placeholder="574.72" step="0.01"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Cartão Eng. — Parcelas</label><input type="number" id="cartao_eng_qtd" placeholder="6"/></div>
+        <div class="field"><label>Cartão Eng. — R$/parc.</label><input type="number" id="cartao_eng_val" placeholder="1597.94" step="0.01"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-head"><div class="fsec-head-icon">📅</div><div class="fsec-head-title">Geração Mensal (kWh)</div></div>
+    <div class="fsec-body">
+      <div class="gen-grid">
+        <div class="gen-item"><label>Jan</label><input type="number" id="gen_jan" placeholder="994"/></div>
+        <div class="gen-item"><label>Fev</label><input type="number" id="gen_fev" placeholder="936"/></div>
+        <div class="gen-item"><label>Mar</label><input type="number" id="gen_mar" placeholder="911"/></div>
+        <div class="gen-item"><label>Abr</label><input type="number" id="gen_abr" placeholder="782"/></div>
+        <div class="gen-item"><label>Mai</label><input type="number" id="gen_mai" placeholder="666"/></div>
+        <div class="gen-item"><label>Jun</label><input type="number" id="gen_jun" placeholder="600"/></div>
+        <div class="gen-item"><label>Jul</label><input type="number" id="gen_jul" placeholder="644"/></div>
+        <div class="gen-item"><label>Ago</label><input type="number" id="gen_ago" placeholder="821"/></div>
+        <div class="gen-item"><label>Set</label><input type="number" id="gen_set" placeholder="820"/></div>
+        <div class="gen-item"><label>Out</label><input type="number" id="gen_out" placeholder="960"/></div>
+        <div class="gen-item"><label>Nov</label><input type="number" id="gen_nov" placeholder="983"/></div>
+        <div class="gen-item"><label>Dez</label><input type="number" id="gen_dez" placeholder="1090"/></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:80px"></div>
+  <div class="form-bottom">
+    <button class="btn-gen" onclick="gerarProposta()">⚡ Gerar Proposta</button>
+  </div>
+</div>
+
+<!-- ══ PROPOSTA ══ -->
+<div id="view-proposta" class="view">
+  <div class="prop-toolbar">
+    <button class="btn-back" onclick="voltarForm()">← Editar</button>
+    <div class="toolbar-btns">
+      <button class="btn-pdf" onclick="window.print()">🖨️ PDF</button>
+      <button class="btn-share" onclick="copiarLink()">🔗 Copiar Link</button>
+    </div>
+  </div>
+  <div class="prop-body" id="prop-body"></div>
+</div>
+
+<div id="toast">✅ Link copiado!</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const v=(id,fb='')=>{const e=$(id);return e?(e.value.trim()||e.placeholder||fb):fb};
+const fBRL=n=>{const x=parseFloat(String(n).replace(',','.'))||0;return 'R$\u00A0'+x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+const fN=(n,d=0)=>(parseFloat(String(n).replace(',','.'))||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fP=n=>Math.round(parseFloat(n)||0)+'%';
+const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const genIds=['gen_jan','gen_fev','gen_mar','gen_abr','gen_mai','gen_jun','gen_jul','gen_ago','gen_set','gen_out','gen_nov','gen_dez'];
+const genDef=[994,936,911,782,666,600,644,821,820,960,983,1090];
+
+window.addEventListener('DOMContentLoaded',()=>{
+  $('data_proposta').value=new Date().toLocaleDateString('pt-BR');
+  const params=new URLSearchParams(location.search);
+  if(params.has('p')){
+    try{
+      const d=JSON.parse(atob(decodeURIComponent(params.get('p'))));
+      renderProposta(d);
+      $('view-form').classList.remove('active');
+      $('view-proposta').classList.add('active');
+      $('hdr-tag').textContent=d.nome_cliente||'Proposta';
+    }catch(e){console.warn('Params inválidos',e)}
+  }
+});
+
+function coletarDados(){
+  return{
+    nome_cliente:v('nome_cliente','Cliente'),cidade:v('cidade','—'),endereco:v('endereco',''),
+    num_proposta:v('num_proposta','01'),data_proposta:v('data_proposta'),
+    vendedor:v('vendedor','IDC Solar'),email_vendedor:v('email_vendedor','contato@idcsolar.com.br'),
+    consumo_medio:+v('consumo_medio','677'),tarifa_media:+v('tarifa_media','0.90'),
+    tipo_conexao:v('tipo_conexao','Bifásico'),categoria:v('categoria','B1'),
+    num_ucs:v('num_ucs','1'),tipo_sistema:v('tipo_sistema','Conectado à rede'),
+    potencia_kwp:+v('potencia_kwp','5.85'),geracao_media_mes:+v('geracao_media_mes','709'),
+    geracao_vs_consumo:+v('geracao_vs_consumo','105'),area_m2:v('area_m2','35'),
+    tipo_fixacao:v('tipo_fixacao','Prisioneiro Metal'),peso_estrutura:v('peso_estrutura','30'),
+    qtd_modulos:v('qtd_modulos','10'),marca_modulo:v('marca_modulo','—'),
+    potencia_modulo_w:v('potencia_modulo_w','585'),tipo_modulo:v('tipo_modulo','—'),
+    eficiencia_modulo:v('eficiencia_modulo','—'),garantia_fab_modulo:v('garantia_fab_modulo','12 anos'),
+    qtd_inversor:v('qtd_inversor','1'),marca_inversor:v('marca_inversor','—'),
+    modelo_inversor:v('modelo_inversor','—'),garantia_inversor:v('garantia_inversor','12 anos'),
+    valor_avista:+v('valor_avista','19600'),custo_por_wp:+v('custo_por_wp','3.34'),
+    economia_anual:+v('economia_anual','5777'),reducao_conta_pct:+v('reducao_conta_pct','79'),
+    conta_antes:+v('conta_antes','609.37'),conta_depois:+v('conta_depois','125.70'),
+    payback_anos:+v('payback_anos','2.1'),tir_pct:+v('tir_pct','53'),
+    idc_entrada:+v('idc_entrada','11000'),idc_parcelas_qtd:v('idc_parcelas_qtd','3'),
+    idc_parcela_val:+v('idc_parcela_val','2866.66'),cartao_equip_qtd:v('cartao_equip_qtd','21'),
+    cartao_equip_val:+v('cartao_equip_val','574.72'),cartao_eng_qtd:v('cartao_eng_qtd','6'),
+    cartao_eng_val:+v('cartao_eng_val','1597.94'),
+    gen:genIds.map((id,i)=>+v(id,genDef[i]))
+  };
+}
+
+function gerarProposta(){
+  const d=coletarDados();
+  renderProposta(d);
+  $('view-form').classList.remove('active');
+  $('view-proposta').classList.add('active');
+  $('hdr-tag').textContent=d.nome_cliente;
+  window.scrollTo(0,0);
+}
+
+function voltarForm(){
+  $('view-proposta').classList.remove('active');
+  $('view-form').classList.add('active');
+  $('hdr-tag').textContent='Gerador de Proposta';
+  history.replaceState({},'',location.pathname);
+}
+
+function copiarLink(){
+  const d=coletarDados();
+  const encoded=encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(d)))));
+  const url=location.origin+location.pathname+'?p='+encoded;
+  navigator.clipboard.writeText(url).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
+    document.body.removeChild(ta);
+  }).finally(()=>showToast('✅ Link copiado! Envie ao cliente.'));
+}
+
+function showToast(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function renderProposta(d){
+  $('prop-body').innerHTML=cardCapa(d)+cardDiag(d)+cardEquip(d)+cardGeracao(d)+cardInvest(d);
+}
+
+function cardCapa(d){
+  return`<div class="pcard"><div class="capa">
+    <div class="capa-logo"><div class="capa-logo-icon">☀️</div><div class="capa-logo-txt">IDC <span>Solar</span></div></div>
+    <div class="capa-badge">Proposta Nº ${d.num_proposta}</div>
+    <div class="capa-title">Energia Solar <span class="hl">Fotovoltaica</span></div>
+    <div class="capa-sub">Para <strong>${d.nome_cliente}</strong></div>
+    <div class="capa-meta">📍 ${d.cidade} · 📅 ${d.data_proposta} · ${d.vendedor}</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">${fN(d.potencia_kwp,2).replace('.',',')} kWp</div><div class="kpi-lbl">Potência</div></div>
+      <div class="kpi"><div class="kpi-val">${fP(d.reducao_conta_pct)}</div><div class="kpi-lbl">Redução na conta</div></div>
+      <div class="kpi"><div class="kpi-val">${fBRL(d.economia_anual)}</div><div class="kpi-lbl">Economia anual</div></div>
+      <div class="kpi"><div class="kpi-val">${fN(d.payback_anos,1).replace('.',',')} anos</div><div class="kpi-lbl">Payback</div></div>
+    </div>
+  </div></div>`;
+}
+
+function cardDiag(d){
+  return`<div class="pcard">
+    <div class="card-sec"><div class="card-sec-title">☀️ Diagnóstico do Consumo</div></div>
+    <div class="pad">
+      <div class="irow"><span class="irow-lbl">Local</span><span class="irow-val">${d.cidade}</span></div>
+      <div class="irow"><span class="irow-lbl">Consumo médio mensal</span><span class="irow-val">${Math.round(d.consumo_medio)} kWh</span></div>
+      <div class="irow"><span class="irow-lbl">Tarifa média</span><span class="irow-val">${fBRL(d.tarifa_media)}/kWh</span></div>
+      <div class="irow"><span class="irow-lbl">Tipo de conexão</span><span class="irow-val">${d.tipo_conexao} · ${d.categoria}</span></div>
+      <div class="irow"><span class="irow-lbl">Tipo de sistema</span><span class="irow-val">${d.tipo_sistema}</span></div>
+      <div class="irow"><span class="irow-lbl">Geração est. mensal</span><span class="irow-val">${Math.round(d.geracao_media_mes)} kWh</span></div>
+      <div class="irow"><span class="irow-lbl">Geração vs consumo</span><span class="irow-val">${Math.round(d.geracao_vs_consumo)}%</span></div>
+      <div class="irow"><span class="irow-lbl">Área necessária</span><span class="irow-val">${d.area_m2} m² · ${d.tipo_fixacao}</span></div>
+    </div>
+    <div class="pot-badge">
+      <div class="pot-badge-lbl">Potência do sistema IDC</div>
+      <div class="pot-badge-val">${fN(d.potencia_kwp,2).replace('.',',')} kWp</div>
+    </div>
+  </div>`;
+}
+
+function cardEquip(d){
+  return`<div class="pcard">
+    <div class="card-sec"><div class="card-sec-title">📦 Equipamentos</div></div>
+    <div class="equip-list">
+      <div class="equip-card">
+        <div class="equip-head">🔆 Módulos Fotovoltaicos</div>
+        <div class="equip-body">
+          <div class="irow"><span class="irow-lbl">Quantidade</span><span class="irow-val">${d.qtd_modulos} painéis</span></div>
+          <div class="irow"><span class="irow-lbl">Marca / Tipo</span><span class="irow-val">${d.marca_modulo} · ${d.tipo_modulo}</span></div>
+          <div class="irow"><span class="irow-lbl">Potência unitária</span><span class="irow-val">${d.potencia_modulo_w}W</span></div>
+          <div class="irow"><span class="irow-lbl">Eficiência</span><span class="irow-val">${d.eficiencia_modulo}</span></div>
+          <div class="irow"><span class="irow-lbl">Garantia fabricação</span><span class="irow-val">${d.garantia_fab_modulo}</span></div>
+          <div class="irow"><span class="irow-lbl">Garantia performance</span><span class="irow-val">84,3% em 30 anos</span></div>
+        </div>
+      </div>
+      <div class="equip-card">
+        <div class="equip-head">🔌 Inversor</div>
+        <div class="equip-body">
+          <div class="irow"><span class="irow-lbl">Quantidade</span><span class="irow-val">${d.qtd_inversor}</span></div>
+          <div class="irow"><span class="irow-lbl">Marca / Modelo</span><span class="irow-val">${d.marca_inversor} ${d.modelo_inversor}</span></div>
+          <div class="irow"><span class="irow-lbl">Garantia</span><span class="irow-val">${d.garantia_inversor}</span></div>
+        </div>
+      </div>
+      <div class="equip-card">
+        <div class="equip-head">🏗️ Estrutura & Instalação</div>
+        <div class="equip-body">
+          <div class="irow"><span class="irow-lbl">Tipo de fixação</span><span class="irow-val">${d.tipo_fixacao}</span></div>
+          <div class="irow"><span class="irow-lbl">Fabricante</span><span class="irow-val">Solar Group ou similar</span></div>
+          <div class="irow"><span class="irow-lbl">Garantia estrutura</span><span class="irow-val">12 anos</span></div>
+          <div class="irow"><span class="irow-lbl">Garantia instalação</span><span class="irow-val">1 ano</span></div>
+          <div class="irow"><span class="irow-lbl">Seguro instalação</span><span class="irow-val">180 dias após NF</span></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function cardGeracao(d){
+  const maxVal=Math.max(...d.gen,d.consumo_medio);
+  const bars=d.gen.map((g,i)=>`
+    <div class="bar-row">
+      <span class="bar-month">${months[i]}</span>
+      <div class="bar-track">
+        <div class="bar-cons" style="width:${(d.consumo_medio/maxVal*100).toFixed(1)}%"></div>
+        <div class="bar-gen" style="width:${(g/maxVal*100).toFixed(1)}%"></div>
+      </div>
+      <span class="bar-val">${Math.round(g)}</span>
+    </div>`).join('');
+  return`<div class="pcard">
+    <div class="card-sec"><div class="card-sec-title">📅 Geração Mensal Estimada (kWh)</div></div>
+    <div class="gen-bars">${bars}</div>
+    <div class="gen-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:linear-gradient(90deg,#F5A623,#E8851A)"></div>Geração</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#c8d4e8"></div>Consumo médio</div>
+    </div>
+  </div>`;
+}
+
+function cardInvest(d){
+  return`<div class="pcard">
+    <div class="card-sec"><div class="card-sec-title">💰 Investimento & Retorno</div></div>
+    <div class="valor-hero">
+      <div>
+        <div class="valor-main-lbl">Investimento Total</div>
+        <div class="valor-main-val">${fBRL(d.valor_avista)}</div>
+        <div class="valor-main-sub">R$${fN(d.custo_por_wp,2).replace('.',',')}/Wp · Frete incluso</div>
+      </div>
+      <div>
+        <div class="valor-eco-lbl">Economia Anual Est.</div>
+        <div class="valor-eco-val">${fBRL(d.economia_anual)}</div>
+        <div class="valor-eco-sub">Redução de ${fP(d.reducao_conta_pct)}</div>
+      </div>
+    </div>
+    <div class="conta-row">
+      <div class="conta-card antes"><div class="conta-lbl">Conta Atual</div><div class="conta-val">${fBRL(d.conta_antes)}</div><div class="conta-mes">por mês</div></div>
+      <div class="conta-card depois"><div class="conta-lbl">Com Solar</div><div class="conta-val">${fBRL(d.conta_depois)}</div><div class="conta-mes">por mês</div></div>
+    </div>
+    <div class="card-sec"><div class="card-sec-title">💳 Formas de Pagamento</div></div>
+    <div class="pag-list">
+      <div class="pag-card"><div class="pag-head">💵 À Vista</div><div class="pag-val">${fBRL(d.valor_avista)}</div><div class="pag-det">Pix ou Boleto · Melhor condição</div></div>
+      <div class="pag-card"><div class="pag-head">🏦 Financiamento IDC</div><div class="pag-val">${fBRL(d.idc_entrada)}</div><div class="pag-det">Entrada + ${d.idc_parcelas_qtd}x de ${fBRL(d.idc_parcela_val)}</div></div>
+      <div class="pag-card"><div class="pag-head">💳 Cartão de Crédito</div><div class="pag-val">${d.cartao_equip_qtd}x ${fBRL(d.cartao_equip_val)}</div><div class="pag-det">Equipamentos · Eng./Instal.: ${d.cartao_eng_qtd}x ${fBRL(d.cartao_eng_val)}</div></div>
+    </div>
+    <div class="card-sec"><div class="card-sec-title">📈 Retorno do Investimento</div></div>
+    <div class="roi-row">
+      <div class="roi-c"><div class="roi-v o">${fN(d.payback_anos,1).replace('.',',')} anos</div><div class="roi-l">Payback</div></div>
+      <div class="roi-c"><div class="roi-v g">${Math.round(d.tir_pct)}%</div><div class="roi-l">TIR</div></div>
+      <div class="roi-c"><div class="roi-v g">${fBRL(d.economia_anual)}</div><div class="roi-l">Economia anual</div></div>
+    </div>
+    <div class="aviso"><strong>AVISO*</strong> — Esta proposta serve como estimativa e será validada na fase de projeto. Inflação energética 10% a.a., degradação módulos 0,8% a.a., WACC 10%. Não incluso relógio medidor, obras civis e adequações no padrão da concessionária.</div>
+    <div class="assin">
+      <div class="assin-line">Nome / Empresa: ${d.nome_cliente}</div>
+      <div class="assin-line">Assinatura &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CPF/CNPJ</div>
+      <div class="assin-line">Data: ${d.data_proposta} · Estando de acordo com a proposta</div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
